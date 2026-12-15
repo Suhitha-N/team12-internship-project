@@ -1,0 +1,46 @@
+Questions:
+
+Q1> Why there is no Party Name for some entries? Although they have Market names, but why the Party Name is missing?
+
+Q2> Why the Mobile and the Village column is completely empty?? Is there any particular reason??
+
+Q3> Why the Commission column has irregular data like, "6" instead of "6%"? And why some of the rows of the Commission column empty??
+    Haven't they received their commission yet or the data hasn't been updated??
+
+Q4> How do we understand the freight cost for some rows properly, since some of them have missing unit, like some are per box and some are           	per kg? What about the ones written with 120, is it per kg or per box? 
+
+Q5> For freight, the files have 110/box, 120 with no unit, and 2.5/kg. We did not see Rs 40 anywhere. Does 120 mean per box? And if the freight column and the remarks say different things, which one should we follow? About 700 rows have no freight at all, so what should we use for those?
+
+Q6> There is one column with 2 similar entries, like Bhattakufar and Shimla(Bhattakufar), and Azadpur and Delhi Azadpur, are they same??
+
+Q7> In the column Grade, what is Pitto and Pittu? What kind of sizes they are? Are Pitto and Pittu same?
+
+Q8> Why TEST and Demo is written at some places in the Party Name column?? What does that mean?
+
+Q9> Are RD and Royal Delicious variety same?? And which is the best variety, if we have to compare the best one??
+
+Q10> Why the Freight cost and the Commission written in some places of the Remarks column?
+
+Q11> The Mobile number and Village name is available for just those who have either Purchased or have Collection as Type in front of them, 
+     and their Party Code is also different from others, is there any particular reason?
+
+Q12> Why the Party Codes are missing for some Parties? Can we use it as the farmer code, and what should we do for rows without one? Also, can we treat "Kapoor Fruit Company" and "Azadpur - Kapoor Fruit Co (agent)" as the same agent?
+
+Q13> What is the difference between the Box and Crate unit?? Are they same or not??
+
+Q14> About 209 rows are sold in Chandigarh, but Agmarknet prices are only in scope for Azadpur, Parala and Shimla. Which market should we     compare Chandigarh with?
+
+Q15> Are EL and XL the same size? Also, we are reading Extra Large, Medium and Large as EL (or XL), M and L. Is that right?
+
+Q16> How should a CA store sale be valued? Should we compare it with any public price?
+
+Q17> Which types of row are real sales: Patti, Sale and Agent patti? We think Purchase (46 rows) and Collection (65 rows) should be left out, but please tell us. Can a Sale and a Patti ever be the same lot entered twice?
+
+Q18> Some rows say Kg but have a rate like 2363, and about 114 rows have a rate above 5,000. Should we go by the rate (your rule 2) or by the unit written? The AMOUNT column is there too. Can we use it to check quantity times rate?
+
+Q19> In most rows, the MARKET column does not match the agent name. For example, KH10006 has market CA store, but the agent is "Chandigarh agent". Which one should we treat as the real market for a sale: the MARKET column or the agent?
+
+Q20> PAY_DATE is empty in about 114 rows. Does that mean the agent has not paid yet, or that the date was not written? And is TXN_DATE the day the apples were sent?
+
+Q21> On Agmarknet, apples have many varieties and grades each day. Which one should we compare with your Royal Delicious, Red Gold, Gala and Granny Smith? Is Golden a separate variety for you?
+
