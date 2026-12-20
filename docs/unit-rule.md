@@ -8,3 +8,5 @@ Other units found in the monthly files:
 - Kg (780 rows): unchanged
 
 No other units and no blank units were found. A row with an unknown unit is flagged and not guessed.
+
+Code: the conversion is implemented in src/transform/units.py (function to_kg).
