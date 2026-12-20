@@ -2,3 +2,7 @@
 __pycache__/
 data/
 *.parquet
+
+data/raw/*.csv
+data/raw/*.parquet
+data/*.duckdb
