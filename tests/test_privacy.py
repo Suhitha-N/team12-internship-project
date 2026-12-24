@@ -1,5 +1,6 @@
 import csv
 import re
+import subprocess
 from pathlib import Path
 
 import duckdb
@@ -9,6 +10,7 @@ RAW_DIR = Path("data/raw")
 LOG_DIR = Path("logs")
 DB_PATH = Path("data/harvestiq_raw.duckdb")
 FORBIDDEN_COLUMNS = {"party_name", "mobile", "village"}
+TEXT_SUFFIXES = {".py", ".md", ".txt", ".csv", ".json", ".yml", ".yaml", ".toml", ".sql", ".cfg", ".ini"}
 # An isolated 10-digit number; checksums (hex text) are not matched.
 PHONE = re.compile(r"(?<![0-9A-Za-z])\d{10}(?![0-9A-Za-z])")
 
@@ -55,3 +57,36 @@ def test_clean_table_has_no_personal_data():
     assert not has_forbidden_column, "clean_quantities has a personal-data column"
     assert not has_phone, "phone-like number found in clean_quantities"
     assert not has_value, "personal value found in clean_quantities"
+
+
+def _names_and_mobiles():
+    """Farmer names and mobiles only. Villages are left out here because place
+    names such as Kotgarh legitimately appear in project documents."""
+    values = set()
+    for path in sorted(RAW_DIR.glob("KHAGS_pattis_*.csv")):
+        with path.open(newline="", encoding="utf-8", errors="replace") as handle:
+            for row in csv.DictReader(handle):
+                if row.get("TYPE") in ("Purchase", "Collection"):
+                    for column in ("PARTY_NAME", "MOBILE"):
+                        value = (row.get(column) or "").strip()
+                        if len(value) >= 4:
+                            values.add(value)
+    return values
+
+
+def test_repository_files_have_no_personal_data():
+    values = _names_and_mobiles()
+    if not values:
+        pytest.skip("raw files are not on this machine")
+    listing = subprocess.run(["git", "ls-files"], capture_output=True, text=True)
+    if listing.returncode != 0:
+        pytest.skip("this folder is not a git repository")
+    for name in listing.stdout.splitlines():
+        path = Path(name)
+        if path.suffix.lower() not in TEXT_SUFFIXES or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        has_phone = PHONE.search(text) is not None
+        has_value = any(value in text for value in values)
+        assert not has_phone, f"phone-like number found in {name}"
+        assert not has_value, f"farmer name or mobile found in {name}"
