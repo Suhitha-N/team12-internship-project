@@ -1,6 +1,6 @@
 # Team 12: Work Divided
 
-**Project:** HarvestIQ Release 1.0, Kotgarh Hills Apple Growers Society
+**Project :** HarvestIQ Release 1.0, Kotgarh Hills Apple Growers Society.
 
 | Area | Owner |
 |---|---|
