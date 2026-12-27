@@ -1,10 +1,10 @@
 # Public market data: sources and downloads
 
-Source: Agmarknet (Government of India), Price and Arrival report
-Website: https://agmarknet.gov.in/daily-price-and-arrival-report
-Filters: Price/Arrivals Both; Commodity group Fruits; Commodity Apple; Variety All; Grade All
-Period requested: 01-12-2025 to 30-11-2026 (the same twelve months as the transaction files)
-Units: prices in Rs per quintal; arrivals in metric tonnes
+- Source: Agmarknet (Government of India), Price and Arrival report
+- Website: https://agmarknet.gov.in/daily-price-and-arrival-report
+- Filters: Price/Arrivals Both; Commodity group Fruits; Commodity Apple; Variety All; Grade All
+- Period requested: 01-12-2025 to 30-11-2026 (the same twelve months as the transaction files)
+- Units: prices in Rs per quintal; arrivals in metric tonnes
 
 The files are kept exactly as downloaded in data/public_raw/ on the project machines. They are not committed to Git (team rule 5). Public data is never edited by hand. Files were renamed only to add the download date.
 
